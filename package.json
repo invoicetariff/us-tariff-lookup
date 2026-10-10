@@ -1,0 +1,51 @@
+{
+  "name": "us-tariff-lookup",
+  "version": "0.1.0",
+  "description": "Deterministic US import-tariff engine: HTS code search (EN/中文), stacked duties (MFN + Section 301 China/global + 232/338 + IEEPA), MPF/HMF fees, landed cost, refund windows. Zero dependencies, data bundled and versioned (ruleset v0.3.4, as of 2026-10-07).",
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "us-tariff": "dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepublishOnly": "node build.mjs"
+  },
+  "keywords": [
+    "tariff",
+    "hts",
+    "hs-code",
+    "customs",
+    "duty",
+    "landed-cost",
+    "section-301",
+    "section-232",
+    "ieepa",
+    "trade",
+    "cross-border",
+    "ecommerce",
+    "import"
+  ],
+  "author": "InvoiceTariff <hello@invoicetariff.com> (https://invoicetariff.com)",
+  "license": "MIT",
+  "homepage": "https://invoicetariff.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/invoicetariff/us-tariff-lookup.git"
+  },
+  "bugs": {
+    "url": "https://github.com/invoicetariff/us-tariff-lookup/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

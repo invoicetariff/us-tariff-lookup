@@ -1,0 +1,48 @@
+/**
+ * HTS 搜索：编码前缀匹配 + 英文描述 LIKE + 中文关键词库。
+ * 纯映射非 AI；Phase 1 内置约 500 条高频品类中英对照（当前为种子示意库）。
+ */
+import { MfnEntry, RulesetSnapshot } from './types';
+import { normalizeHts } from './engine';
+
+export interface HtsSearchHit {
+  entry: MfnEntry;
+  /** 命中方式：code=编码前缀 / en=英文描述 / zh=中文关键词 */
+  matchedBy: 'code' | 'en' | 'zh';
+}
+
+export function searchHts(snapshot: RulesetSnapshot, query: string, limit = 20): HtsSearchHit[] {
+  const q = query.trim();
+  if (q === '') return [];
+
+  const digits = q.replace(/\D/g, '');
+  const qLower = q.toLowerCase();
+
+  const hits: HtsSearchHit[] = [];
+  for (const entry of snapshot.mfn) {
+    if (digits.length >= 2 && (entry.hts8.startsWith(digits) || digits.startsWith(entry.hts8.slice(0, digits.length)))) {
+      hits.push({ entry, matchedBy: 'code' });
+      continue;
+    }
+    if (entry.description.toLowerCase().includes(qLower)) {
+      hits.push({ entry, matchedBy: 'en' });
+      continue;
+    }
+    if (entry.keywordsZh?.some((k) => k.toLowerCase().includes(qLower) || qLower.includes(k.toLowerCase()))) {
+      hits.push({ entry, matchedBy: 'zh' });
+    }
+  }
+
+  // 编码命中优先，其余按编码排序保持稳定输出
+  const rank = { code: 0, en: 1, zh: 2 } as const;
+  return hits.sort((a, b) => rank[a.matchedBy] - rank[b.matchedBy] || a.entry.hts8.localeCompare(b.entry.hts8)).slice(0, limit);
+}
+
+/** 归一化并校验用户输入的 HTS（供 UI 在选码前快速反馈） */
+export function tryNormalizeHts(hts: string): string | null {
+  try {
+    return normalizeHts(hts);
+  } catch {
+    return null;
+  }
+}
