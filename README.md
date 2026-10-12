@@ -18,7 +18,7 @@ npx us-tariff meta                  # or use the CLI without installing
 npx us-tariff meta
 
 # Find an HTS code (code prefix, English description, or Chinese keyword)
-npx us-tariff search "cotton t-shirt"
+npx us-tariff search "t-shirt"
 npx us-tariff search 保温杯
 
 # Stacked duty + fees + landed cost
