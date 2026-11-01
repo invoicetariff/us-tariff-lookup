@@ -84,5 +84,6 @@ Except the FY2027 fee table, most rate lines in v0.3.x carry `sample`/`unverifie
 - [invoicetariff/invoicetariff](https://github.com/invoicetariff/invoicetariff) — the full open ruleset + CSV extracts (MIT / CC BY 4.0)
 - [us-tariff-rates-2026](https://github.com/invoicetariff/us-tariff-rates-2026) — single-file dataset of the stacked layers
 - [Tariff change radar](https://invoicetariff.com/radar) — live changelog
+- [Embeddable widgets](https://invoicetariff.com/en/embeds) — free invoice generator & tariff calculator embeds for any website, with a "Powered by" link back
 
 MIT licensed. Output is estimates for planning only — not legal advice; your customs broker signs the entry, not this package.
