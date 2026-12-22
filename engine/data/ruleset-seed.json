@@ -1,6 +1,6 @@
 {
-  "version": "0.3.4",
-  "asOf": "2026-10-07",
+  "version": "0.3.5",
+  "asOf": "2026-11-25",
   "mfn": [
     {
       "hts8": "61091000",
@@ -12,8 +12,7 @@
         "棉制",
         "针织",
         "上衣"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "42021200",
@@ -35,8 +34,7 @@
       "keywordsZh": [
         "手机",
         "智能手机"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "73181500",
@@ -58,8 +56,7 @@
       "keywordsZh": [
         "乘用车",
         "汽车"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "30049000",
@@ -69,8 +66,7 @@
       "keywordsZh": [
         "药品",
         "成药"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "44071100",
@@ -81,8 +77,7 @@
         "锯材",
         "木材",
         "松木"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "94032000",
@@ -92,8 +87,7 @@
       "keywordsZh": [
         "金属家具",
         "家具"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "64039960",
@@ -104,32 +98,29 @@
         "鞋",
         "皮鞋",
         "鞋靴"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "10063090",
       "description": "Semi-milled or wholly milled rice, other",
       "descriptionZh": "精米（其他）",
-      "general": "2.1¢/kg",
+      "general": "1.4¢/kg",
       "keywordsZh": [
         "大米",
         "米"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "83062900",
       "description": "Statuettes and other ornaments, of base metal (e.g. key chains and key rings)",
       "descriptionZh": "贱金属小饰件（钥匙扣/钥匙圈等）",
-      "general": "2.9%",
+      "general": "Free",
       "keywordsZh": [
         "钥匙扣",
         "钥匙圈",
         "金属挂件",
         "小饰品"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "39199050",
@@ -141,8 +132,7 @@
         "乙烯贴纸",
         "车贴",
         "不干胶"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "61102020",
@@ -154,8 +144,7 @@
         "帽衫",
         "套头衫",
         "针织衫"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "61159500",
@@ -191,26 +180,24 @@
       "hts8": "90041000",
       "description": "Sunglasses",
       "descriptionZh": "太阳镜",
-      "general": "20%",
+      "general": "2%",
       "keywordsZh": [
         "太阳镜",
         "墨镜",
         "眼镜"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "96170010",
       "description": "Vacuum flasks and other vacuum vessels, complete with cases, capacity not exceeding 1 liter (insulated water bottles)",
       "descriptionZh": "真空保温杯/瓶（容量≤1升）",
-      "general": "10%",
+      "general": "7.2%",
       "keywordsZh": [
         "保温杯",
         "保温瓶",
         "水壶",
         "水杯"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "95069100",
@@ -221,8 +208,7 @@
         "瑜伽垫",
         "健身垫",
         "运动垫"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "85183020",
@@ -233,8 +219,7 @@
         "耳机",
         "耳塞",
         "蓝牙耳机"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "27011200",
@@ -747,8 +732,7 @@
         "书包",
         "旅行包",
         "运动包"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "42029233",
@@ -1445,8 +1429,7 @@
         "棒球帽",
         "毛线帽",
         "鸭舌帽"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "65050090",
@@ -2444,8 +2427,7 @@
         "拼图",
         "积木",
         "滑板车"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "95043000",
@@ -2523,8 +2505,7 @@
         "购物袋",
         "手提袋",
         "tote"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "42022281",
@@ -2536,8 +2517,7 @@
         "女包",
         "单肩包",
         "挎包"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "61169388",
@@ -2549,8 +2529,7 @@
         "针织手套",
         "毛线手套",
         "触屏手套"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "91021220",
@@ -2562,8 +2541,7 @@
         "电子表",
         "石英表",
         "腕表"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "84713001",
@@ -2575,8 +2553,7 @@
         "手提电脑",
         "laptop",
         "笔记本"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "85044095",
@@ -2589,8 +2566,7 @@
         "电源",
         "power supply",
         "adapter"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "84716020",
@@ -2603,8 +2579,7 @@
         "无线键盘",
         "蓝牙键盘",
         "keyboard"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "85176200",
@@ -2618,8 +2593,7 @@
         "wifi 路由器",
         "router",
         "调制解调器"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "85076000",
@@ -2632,8 +2606,7 @@
         "充电宝",
         "锂离子电池",
         "battery pack"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "33030030",
@@ -2646,8 +2619,7 @@
         "香氛",
         "perfume",
         "香水小样"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "17049035",
@@ -2660,8 +2632,7 @@
         "硬糖",
         "candy",
         "零食糖果"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "49090020",
@@ -2674,8 +2645,7 @@
         "贺卡明信片",
         "圣诞明信片",
         "定制明信片"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "48201020",
@@ -2688,8 +2658,7 @@
         "日记本",
         "notebook",
         "手账本"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "96081000",
@@ -2702,8 +2671,7 @@
         "原子笔",
         "签字笔",
         "ballpoint pen"
-      ],
-      "sample": true
+      ]
     },
     {
       "hts8": "85238010",
@@ -2716,8 +2684,7 @@
         "vinyl",
         "LP唱片",
         "唱片"
-      ],
-      "sample": true
+      ]
     }
   ],
   "china301": [
@@ -2728,13 +2695,12 @@
       "rate": 7.5,
       "name": "对华 301 清单（List 4A）",
       "nameEn": "China Section 301 (List 4A)",
-      "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.01 series)",
+      "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.15 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2020-00904 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (85 FR 3741). List 4A rate reduced from 15% to 7.5% from 2020-02-14",
+        "url": "https://www.federalregister.gov/documents/2020/01/22/2020-00904/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-09-01",
-      "sample": true
+      "effectiveFrom": "2020-02-14"
     },
     {
       "id": "china301:3:73181500",
@@ -2745,11 +2711,10 @@
       "nameEn": "China Section 301 (List 3)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.03 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2019-09681 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (84 FR 20459). List 3 rate increased to 25% on 2019-05-10",
+        "url": "https://www.federalregister.gov/documents/2019/05/09/2019-09681/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-05-09",
-      "sample": true
+      "effectiveFrom": "2019-05-10"
     },
     {
       "id": "china301:review:solar:85414200",
@@ -2758,28 +2723,12 @@
       "rate": 50,
       "name": "对华 301 四年复审加成（太阳能电池）",
       "nameEn": "China Section 301 four-year review (solar cells)",
-      "legalBasis": "Trade Act 1974 §301 (statutory four-year review, effective 2025-01-01)",
+      "legalBasis": "Trade Act 1974 §301 (statutory four-year review, 9903.91.02, effective 2024-09-27)",
       "source": {
-        "title": "White & Case — US finalizes Section 301 tariff increases",
-        "url": "https://www.whitecase.com/insight-alert/united-states-finalizes-section-301-tariff-increases-imports-china"
+        "title": "FR 2024-21217 — Notice of Modification: China's Acts, Policies and Practices Related to Technology Transfer, Intellectual Property and Innovation (89 FR 76581). Four-year review: solar cells 50% from 2024-09-27; lithium-ion batteries 25% from 2026-01-01",
+        "url": "https://www.federalregister.gov/documents/2024/09/18/2024-21217/notice-of-modification-chinas-acts-policies-and-practices-related-to-technology-transfer"
       },
-      "effectiveFrom": "2025-01-01",
-      "sample": true
-    },
-    {
-      "id": "china301:3:83062900",
-      "hts8": "83062900",
-      "list": "3",
-      "rate": 25,
-      "name": "对华 301 清单（List 3）",
-      "nameEn": "China Section 301 (List 3)",
-      "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.03 series)",
-      "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
-      },
-      "effectiveFrom": "2019-05-09",
-      "sample": true
+      "effectiveFrom": "2024-09-27"
     },
     {
       "id": "china301:2:39199050",
@@ -2790,11 +2739,10 @@
       "nameEn": "China Section 301 (List 2)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.02 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2018-17709 — Notice of Action Pursuant to Section 301: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (83 FR 40823). List 2 additional duty 25% from 2018-08-23",
+        "url": "https://www.federalregister.gov/documents/2018/08/16/2018-17709/notice-of-action-pursuant-to-section-301-chinas-acts-policies-and-practices-related-to-technology"
       },
-      "effectiveFrom": "2018-08-23",
-      "sample": true
+      "effectiveFrom": "2018-08-23"
     },
     {
       "id": "china301:4a:61102020",
@@ -2805,11 +2753,10 @@
       "nameEn": "China Section 301 (List 4A)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.15 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2020-00904 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (85 FR 3741). List 4A rate reduced from 15% to 7.5% from 2020-02-14",
+        "url": "https://www.federalregister.gov/documents/2020/01/22/2020-00904/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-09-01",
-      "sample": true
+      "effectiveFrom": "2020-02-14"
     },
     {
       "id": "china301:4a:61159500",
@@ -2820,11 +2767,10 @@
       "nameEn": "China Section 301 (List 4A)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.15 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2020-00904 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (85 FR 3741). List 4A rate reduced from 15% to 7.5% from 2020-02-14",
+        "url": "https://www.federalregister.gov/documents/2020/01/22/2020-00904/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-09-01",
-      "sample": true
+      "effectiveFrom": "2020-02-14"
     },
     {
       "id": "china301:4a:71171900",
@@ -2835,11 +2781,10 @@
       "nameEn": "China Section 301 (List 4A)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.15 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2020-00904 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (85 FR 3741). List 4A rate reduced from 15% to 7.5% from 2020-02-14",
+        "url": "https://www.federalregister.gov/documents/2020/01/22/2020-00904/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-09-01",
-      "sample": true
+      "effectiveFrom": "2020-02-14"
     },
     {
       "id": "china301:4a:90041000",
@@ -2850,26 +2795,10 @@
       "nameEn": "China Section 301 (List 4A)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.15 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2020-00904 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (85 FR 3741). List 4A rate reduced from 15% to 7.5% from 2020-02-14",
+        "url": "https://www.federalregister.gov/documents/2020/01/22/2020-00904/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-09-01",
-      "sample": true
-    },
-    {
-      "id": "china301:4a:96170010",
-      "hts8": "96170010",
-      "list": "4A",
-      "rate": 7.5,
-      "name": "对华 301 清单（List 4A）",
-      "nameEn": "China Section 301 (List 4A)",
-      "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.15 series)",
-      "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
-      },
-      "effectiveFrom": "2019-09-01",
-      "sample": true
+      "effectiveFrom": "2020-02-14"
     },
     {
       "id": "china301:4a:95069100",
@@ -2880,11 +2809,10 @@
       "nameEn": "China Section 301 (List 4A)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.15 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2020-00904 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (85 FR 3741). List 4A rate reduced from 15% to 7.5% from 2020-02-14",
+        "url": "https://www.federalregister.gov/documents/2020/01/22/2020-00904/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-09-01",
-      "sample": true
+      "effectiveFrom": "2020-02-14"
     },
     {
       "id": "china301:3:42029215",
@@ -2895,11 +2823,10 @@
       "nameEn": "China Section 301 (List 3)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.03 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2019-09681 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (84 FR 20459). List 3 rate increased to 25% on 2019-05-10",
+        "url": "https://www.federalregister.gov/documents/2019/05/09/2019-09681/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-05-09",
-      "sample": true
+      "effectiveFrom": "2019-05-10"
     },
     {
       "id": "china301:3:42022281",
@@ -2910,11 +2837,10 @@
       "nameEn": "China Section 301 (List 3)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.03 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2019-09681 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (84 FR 20459). List 3 rate increased to 25% on 2019-05-10",
+        "url": "https://www.federalregister.gov/documents/2019/05/09/2019-09681/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-05-09",
-      "sample": true
+      "effectiveFrom": "2019-05-10"
     },
     {
       "id": "china301:3:42029231",
@@ -2925,11 +2851,10 @@
       "nameEn": "China Section 301 (List 3)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.03 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2019-09681 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (84 FR 20459). List 3 rate increased to 25% on 2019-05-10",
+        "url": "https://www.federalregister.gov/documents/2019/05/09/2019-09681/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-05-09",
-      "sample": true
+      "effectiveFrom": "2019-05-10"
     },
     {
       "id": "china301:3:65050080",
@@ -2940,11 +2865,10 @@
       "nameEn": "China Section 301 (List 3)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.03 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2019-09681 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (84 FR 20459). List 3 rate increased to 25% on 2019-05-10",
+        "url": "https://www.federalregister.gov/documents/2019/05/09/2019-09681/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-05-09",
-      "sample": true
+      "effectiveFrom": "2019-05-10"
     },
     {
       "id": "china301:3:85044095",
@@ -2955,11 +2879,10 @@
       "nameEn": "China Section 301 (List 3)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.03 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2019-09681 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (84 FR 20459). List 3 rate increased to 25% on 2019-05-10",
+        "url": "https://www.federalregister.gov/documents/2019/05/09/2019-09681/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-05-09",
-      "sample": true
+      "effectiveFrom": "2019-05-10"
     },
     {
       "id": "china301:4A:61169388",
@@ -2970,11 +2893,10 @@
       "nameEn": "China Section 301 (List 4A)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.15 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2020-00904 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (85 FR 3741). List 4A rate reduced from 15% to 7.5% from 2020-02-14",
+        "url": "https://www.federalregister.gov/documents/2020/01/22/2020-00904/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-09-01",
-      "sample": true
+      "effectiveFrom": "2020-02-14"
     },
     {
       "id": "china301:3:33030030",
@@ -2985,11 +2907,10 @@
       "nameEn": "China Section 301 (List 3)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.03 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2019-09681 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (84 FR 20459). List 3 rate increased to 25% on 2019-05-10",
+        "url": "https://www.federalregister.gov/documents/2019/05/09/2019-09681/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-05-09",
-      "sample": true
+      "effectiveFrom": "2019-05-10"
     },
     {
       "id": "china301:3:17049035",
@@ -3000,11 +2921,10 @@
       "nameEn": "China Section 301 (List 3)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.03 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2019-09681 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (84 FR 20459). List 3 rate increased to 25% on 2019-05-10",
+        "url": "https://www.federalregister.gov/documents/2019/05/09/2019-09681/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-05-09",
-      "sample": true
+      "effectiveFrom": "2019-05-10"
     },
     {
       "id": "china301:4a:49090020",
@@ -3015,11 +2935,10 @@
       "nameEn": "China Section 301 (List 4A)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.15 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2020-00904 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (85 FR 3741). List 4A rate reduced from 15% to 7.5% from 2020-02-14",
+        "url": "https://www.federalregister.gov/documents/2020/01/22/2020-00904/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-09-01",
-      "sample": true
+      "effectiveFrom": "2020-02-14"
     },
     {
       "id": "china301:3:48201020",
@@ -3030,11 +2949,10 @@
       "nameEn": "China Section 301 (List 3)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.03 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2019-09681 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (84 FR 20459). List 3 rate increased to 25% on 2019-05-10",
+        "url": "https://www.federalregister.gov/documents/2019/05/09/2019-09681/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-05-09",
-      "sample": true
+      "effectiveFrom": "2019-05-10"
     },
     {
       "id": "china301:4a:96081000",
@@ -3045,11 +2963,10 @@
       "nameEn": "China Section 301 (List 4A)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.15 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2020-00904 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (85 FR 3741). List 4A rate reduced from 15% to 7.5% from 2020-02-14",
+        "url": "https://www.federalregister.gov/documents/2020/01/22/2020-00904/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-09-01",
-      "sample": true
+      "effectiveFrom": "2020-02-14"
     },
     {
       "id": "china301:4a:85238010",
@@ -3060,11 +2977,10 @@
       "nameEn": "China Section 301 (List 4A)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.15 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2020-00904 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (85 FR 3741). List 4A rate reduced from 15% to 7.5% from 2020-02-14",
+        "url": "https://www.federalregister.gov/documents/2020/01/22/2020-00904/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-09-01",
-      "sample": true
+      "effectiveFrom": "2020-02-14"
     },
     {
       "id": "china301:4a:90049000",
@@ -3075,11 +2991,10 @@
       "nameEn": "China Section 301 (List 4A)",
       "legalBasis": "Trade Act 1974 §301 (USTR action, 9903.88.15 series)",
       "source": {
-        "title": "USTR Section 301 China tariffs (Sandler Travis summary)",
-        "url": "https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-301-tariffs-on-china"
+        "title": "FR 2020-00904 — Notice of Modification of Section 301 Action: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (85 FR 3741). List 4A rate reduced from 15% to 7.5% from 2020-02-14",
+        "url": "https://www.federalregister.gov/documents/2020/01/22/2020-00904/notice-of-modification-of-section-301-action-chinas-acts-policies-and-practices-related-to"
       },
-      "effectiveFrom": "2019-09-01",
-      "sample": true
+      "effectiveFrom": "2020-02-14"
     },
     {
       "id": "china301:review:liion:85076000",
@@ -3090,24 +3005,13 @@
       "nameEn": "China Section 301 four-year review (lithium-ion batteries)",
       "legalBasis": "Trade Act 1974 §301 (statutory four-year review, 9903.91.06, effective 2026-01-01)",
       "source": {
-        "title": "FR 2024-21217 — Notice of Modification: Section 301 Four-Year Review (89 FR 76581)",
+        "title": "FR 2024-21217 — Notice of Modification: China's Acts, Policies and Practices Related to Technology Transfer, Intellectual Property and Innovation (89 FR 76581). Four-year review: solar cells 50% from 2024-09-27; lithium-ion batteries 25% from 2026-01-01",
         "url": "https://www.federalregister.gov/documents/2024/09/18/2024-21217/notice-of-modification-chinas-acts-policies-and-practices-related-to-technology-transfer"
       },
-      "effectiveFrom": "2026-01-01",
-      "sample": true
+      "effectiveFrom": "2026-01-01"
     }
   ],
-  "china301Exclusions": [
-    {
-      "id": "china301-excl:sample:73181500",
-      "hts8": "73181500",
-      "validTo": "2026-11-10",
-      "source": {
-        "title": "FR 2025-21671 — Notice of product exclusion extensions (178 exclusions to 2026-11-10)",
-        "url": "https://www.federalregister.gov/documents/2025/12/01/2025-21671/notice-of-product-exclusion-extensions-chinas-acts-policies-and-practices-related-to-technology"
-      }
-    }
-  ],
+  "china301Exclusions": [],
   "global301": {
     "effectiveFrom": "2026-07-24",
     "litigation": {
@@ -4552,23 +4456,32 @@
     "FY2027 MPF（$34.58/$670.86，从价 0.3464% 不变）已按 91 FR 48398（2026-07-31 刊出）原文核实（2026-09-27）；该表的 informalTiers 沿用 FY2026 档位口径，未在 FR 文号中逐档核对，unverified 标记与「FY2027 未核实」警告因此保留至逐档核实",
     "邮政非正式报关 ET11 固定规费档位边界未核实（金额 $2.69/$8.06/$12.09 来自 FR 2026-12669，档位划分待定）",
     "Section 232 各行业 HTS 范围为章节级示意（unverifiedScope），Phase 1 须按 FR 公告附件逐码定案",
-    "MFN 基础税率与对华 301 清单条目均为示意数据（sample），Phase 1 经 USITC API + CSMS Excel 逐码录入并抽查",
+    "MFN 与对华 301 清单条目已于 2026-11-25 逐码核对官方源（MFN：USITC HTS 现行库 2026 Revision 23；301：HTSUS Chapter 99 Subchapter III U.S. note 20 + Federal Register 原文），更正 MFN 4 处税率（10063090 1.4¢/kg、83062900 Free、90041000 2%、96170010 7.2%）与 301 清单归属 2 处（83062900、96170010 仅属已暂停的 List 4B，现行无 301 层，已移除）。仍有 4 个 8 位码在 HTSUS 中无 8 位税率行、各 10 位子行税率不同，其 8 位行保留 sample 标注：42021200（手提包，子行 5.7%–20%）、61159500（棉袜，子行 10% / 13.5%）、71171900（仿首饰，子行 Free–11%）、73181500（螺钉螺栓，子行 Free–8.5%），须按 10 位子行核定。现行档生效日已更正：List 3 25% 自 2019-05-10、List 4A 7.5% 自 2020-02-14、光伏电池复审 50% 自 2024-09-27；更早的 List 3 10% 档（2018-09-24 至 2019-05-09）与 List 4A 15% 档（2019-09-01 至 2020-02-13）未建模（规费表仅覆盖 FY2026 起，早于 2025-10-01 的申报日不可算）",
+    "对华产品排除为 10 位码级（现行 178 项，91 FR 72610 延至 2027-01-09），引擎按 8 位码匹配、未逐项建模：命中的 10 位排除行本估算会多计对华 301（如 3919.90.5040/5060、4202.92.3120、6505.00.8015、8504.40.9580、9004.90.0010/0090），申报前请核对排除清单",
     "全球 301 计划：60 经济体档位/封顶/USMCA 豁免/生效日已按 FR 2026-15181 原文核实, verified 2026-09-09；豁免表中以文本给出的条目已录入（note 52(c) 通用 16 项、(j)(ii) 按经济体特定商品）。仍为图片附件未录入的：(b) 9903.05.86 通用豁免清单、(d) 民用航空器清单、(e) 药品用途清单、(f)(8) 专利药（9903.04.60–.66，2026-07-31 起）、(j)(i) 英国/欧盟/瑞士/马来西亚/柬埔寨/危地马拉/萨尔瓦多/阿根廷/孟加拉/台湾/印尼/厄瓜多尔/约旦的按经济体产品清单、(i) CAFTA-DR 六国纺织服装免税进入者豁免——命中这些清单的货物引擎会多算全球 301",
     "全球 301 计划：BD/KH/ID/MY 纺织品 TRQ 尚未由 USTR 建立（备忘录 §2(c)：建立前照征 10%），建立后需新增在配额内减征逻辑；EU/JP/KR/CH/TW 封顶对从量/复合 MFN 税率按 note 52(k) 从价当量计算，引擎目前仅用复合税的从价部分并提示人工核对",
     "Section 338 加拿大附加税：税率 50%、原产国、生效日 2026-08-22、232 覆盖品不适用均按公告原文核实；三份公告 Annex II（HTS 清单）为图片附件未逐码录入，引擎按部门级示意范围（汽车 8701–8705、乳制品 0401–0406、酒类 2203–2206/2208）计算并提示，WTO 民用航空器协定商品豁免未建模",
-    "HTS 批次 1（9 码新增 + 61091000 既有）：keychain 83062900（MFN 2.9%，CROSS 裁定 2.9%+301 List 3 25%）、stickers 39199050（MFN 5.8%，3919.90.50 按 USITC China Tariffs 文件旗标归 9903.88.02/List 2）、hoodie 61102020/socks 61159500/jewelry 71171900/sunglasses 90041000（MFN 20%）/water bottle 96170010（MFN 10%，List 4A 依 USTR 84 FR 45821 原文命中 9617.00.10）/yoga mat 95069100（MFN 4.6%，CROSS 9506.91.0030 裁定）均 List 4A 7.5%；headphones 85183020（MFN Free，List 4B 未生效故无 301 层，与 85171300 智能手机同口径）。均为 sample 示意条目，Phase 1 逐码复核。",
-    "HTS 批次 2（9/24 提前完成，原排 9/29）：6 码新增 + 4 码复用，MFN 按 USITC HTS 现行版（hts.usitc.gov getRates，2026-09-24 抓取）核实。新码：tote bag 42029215（棉制旅行/运动包 6.3%，帆布托特包归此）、handbag 42022281（人造纤维面选手提包 17.6%）、gloves 61169388（合成纤维针织无拼片 18.6%）、watch 91021220（电子显示石英表基金属壳 Free）、laptop 84713001（便携 ADP≤10kg Free）、power supply 85044095（静态变流器 Free）。301 清单归属按现行 HTS chapter 99 U.S. note 20 枚举核对（2026-09-24）：note 20(f)=List 3 命中 4202.92.15/4202.22.81/4202.92.31/6505.00.80/8504.40.95（25%，2019-05-09 起）；note 20(s)=List 4A 命中 6116.93.88（7.5%，2019-09-01 起）；note 20(u)=List 4B 仅命中 9102.12.20/9503.00.00/8471.30.01——4B 从未生效，三码无 301 层（List 3 终版 83 FR 47974 已将笔电挪至 List 4，与 85183020 耳机同口径）。复用码：backpack 42029231（既有 17.6%，统计尾号 .3120 即 Backpacks，补 List 3 + 描述清理）、hats 65050080（既有 18.7¢/kg + 6.8% 复合，计算需净重，补 List 3 + 描述清理）、toys 95030000（既有 Free，描述清理）、enamel pin 71171900（仿真首饰既有页，珐琅徽章/胸针按 CROSS 惯例归 7117.19.90，加别名关键词，List 4A 条目已在批次 1）。power supply 注意：引擎 232 半导体层按 85 章粗口径示意命中（真实 note 39 半导体定义未逐码核，unverifiedScope 提示在页）。均为 sample 示意条目，Phase 1 逐码复核。"
+    "HTS 批次 1（9 码新增 + 61091000 既有）：keychain 83062900（MFN 2.9%，CROSS 裁定 2.9%+301 List 3 25%）、stickers 39199050（MFN 5.8%，3919.90.50 按 USITC China Tariffs 文件旗标归 9903.88.02/List 2）、hoodie 61102020/socks 61159500/jewelry 71171900/sunglasses 90041000（MFN 20%）/water bottle 96170010（MFN 10%，List 4A 依 USTR 84 FR 45821 原文命中 9617.00.10）/yoga mat 95069100（MFN 4.6%，CROSS 9506.91.0030 裁定）均 List 4A 7.5%；headphones 85183020（MFN Free，List 4B 未生效故无 301 层，与 85171300 智能手机同口径）。【2026-11-25 对 USITC Rev 23 核正：keychain 83062900 官方 MFN 为 Free、且不在任何现行 301 清单（仅属已暂停的 List 4B）；sunglasses 90041000 官方 MFN 为 2%；water bottle 96170010 官方 MFN 为 7.2%，List 4A 只含 9617.00.40，该码无 301 层。其余条目已核实并清标。】",
+    "HTS 批次 2（9/24 提前完成，原排 9/29）：6 码新增 + 4 码复用，MFN 按 USITC HTS 现行版（hts.usitc.gov getRates，2026-09-24 抓取）核实。新码：tote bag 42029215（棉制旅行/运动包 6.3%，帆布托特包归此）、handbag 42022281（人造纤维面选手提包 17.6%）、gloves 61169388（合成纤维针织无拼片 18.6%）、watch 91021220（电子显示石英表基金属壳 Free）、laptop 84713001（便携 ADP≤10kg Free）、power supply 85044095（静态变流器 Free）。301 清单归属按现行 HTS chapter 99 U.S. note 20 枚举核对（2026-09-24）：note 20(f)=List 3 命中 4202.92.15/4202.22.81/4202.92.31/6505.00.80/8504.40.95（25%，2019-05-10 起）；note 20(s)=List 4A 命中 6116.93.88（7.5%，2020-02-14 起）；note 20(u)=List 4B 仅命中 9102.12.20/9503.00.00/8471.30.01——4B 从未生效，三码无 301 层（List 3 终版 83 FR 47974 已将笔电挪至 List 4，与 85183020 耳机同口径）。复用码：backpack 42029231（既有 17.6%，统计尾号 .3120 即 Backpacks，补 List 3 + 描述清理）、hats 65050080（既有 18.7¢/kg + 6.8% 复合，计算需净重，补 List 3 + 描述清理）、toys 95030000（既有 Free，描述清理）、enamel pin 71171900（仿真首饰既有页，珐琅徽章/胸针按 CROSS 惯例归 7117.19.90，加别名关键词，List 4A 条目已在批次 1）。power supply 注意：引擎 232 半导体层按 85 章粗口径示意命中（真实 note 39 半导体定义未逐码核，unverifiedScope 提示在页）。【2026-11-25 已对 USITC Rev 23 与 FR 原文逐码复核并清标。】"
   ],
   "meta": {
     "baseline": "Internal policy baseline snapshot, 2026-08-31 (US tariff layers review)",
-    "quality": "Phase 1 数据录入完成前，本快照为「结构完整 + 数字示意」状态：除规费表 FY2026 外，所有税率行均带 sample 或 unverified 标注，不得直接用于生产报价。",
+    "quality": "规费表（FY2026/FY2027）、全球 301 档位、对华 301 清单条目及 MFN 码均已按各自标注日期对官方源核实；2026-11-25 逐码复核对华 301 与原 sample 的 MFN 行（USITC HTS 2026 Revision 23 + Federal Register 原文）。仍标注待核实：4 个仅有 10 位子行的 MFN 码（sample）、Section 232/338 的章节级范围（unverifiedScope）、非正式报关规费档位。估算用途，不替代按 10 位码的报关行核定。",
     "nextHardDates": [
       "2026-09-29 药品 232 普适",
       "2026-10-01 FY2027 MPF",
-      "2027-01-10 对华停战+排除+港口费（9/23 宣布延长，待 FR）"
+      "2027-01-10 对华停战+排除+港口费到期（排除与港口费暂停已刊 FR，延至 2027-01-09）"
     ],
     "mfnSource": "USITC reststop exportList（8 位码官方 general 列原文）",
-    "mfnCoverage": "seed 内嵌 460 码（高频章节精选）+ D1 mfn_hts 全量经 /api/hts/search"
+    "mfnCoverage": "seed 内嵌 484 码（高频章节精选）+ D1 mfn_hts 全量经 /api/hts/search",
+    "china301ExclusionsProgram": {
+      "count": 178,
+      "validTo": "2027-01-09",
+      "source": {
+        "title": "FR 2026-22925 — Notice of Product Exclusion Extensions: China's Acts, Policies, and Practices Related to Technology Transfer, Intellectual Property, and Innovation (91 FR 72610). All 178 exclusions extended through 2027-01-09",
+        "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22925/notice-of-product-exclusion-extensions-chinas-acts-policies-and-practices-related-to-technology"
+      }
+    }
   },
   "section338": [
     {

@@ -27,6 +27,15 @@ import {
 } from './types';
 import { evaluateRate, parseRateExpression, rateLabel } from './parseRate';
 import { findDestination, isEuMember } from './destinations';
+import {
+  China301FullTable,
+  China301ListTag,
+  China301ResolvedSegment,
+  activeChina301Segments,
+  china301ExemptTags,
+  china301TransitionFor,
+  getChina301CodeView,
+} from './china301';
 
 // ---------------------------------------------------------------------------
 // 工具函数
@@ -178,15 +187,20 @@ function pickSection232(snapshot: RulesetSnapshot, hts8: string, date: ISODate):
 
 export function pickFeeSchedule(snapshot: RulesetSnapshot, date: ISODate, locale: UiLocale = 'zh'): FeeSchedule {
   const schedule = snapshot.fees.find((f) => inEffect(f.validFrom, f.validTo, date));
-  if (!schedule) {
-    throw new CalcError(
-      'NO_FEE_SCHEDULE',
-      locale === 'en'
-        ? `No fee schedule covers entry date ${date}`
-        : `申报日期 ${date} 无适用的规费配置表`,
-    );
+  if (schedule) return schedule;
+  if (snapshot.fees.length > 0) {
+    const sorted = [...snapshot.fees].sort((a, b) => a.validFrom.localeCompare(b.validFrom));
+    const latest = sorted[sorted.length - 1]!;
+    if (latest.validTo && date > latest.validTo) {
+      return latest;
+    }
   }
-  return schedule;
+  throw new CalcError(
+    'NO_FEE_SCHEDULE',
+    locale === 'en'
+      ? `No fee schedule covers entry date ${date}`
+      : `申报日期 ${date} 无适用的规费配置表`,
+  );
 }
 
 function pickAdCvd(snapshot: RulesetSnapshot, hts8: string, locale: UiLocale): AdCvdFlag | null {
@@ -378,9 +392,21 @@ function calculateLandedCostUs(
   const asOf = snapshot.asOf;
   const { entryDate, originCountry } = input;
 
-  // 1. 双时态：按申报日期取规费配置表（各层规则表自身按区间过滤）
+  if (entryDate > addDays(asOf, 90)) {
+    warnings.push(t(
+      `申报日期 ${entryDate} 超出当前规则快照窗口（${asOf} + 90 天），已沿用最新已知税率与规费估算，后续调整请以 CBP / USTR 最新公告为准。`,
+      `Entry date ${entryDate} is beyond the current ruleset window (${asOf} + 90 days); estimated using the latest known rates and fees — check recent CBP / USTR notices for updates.`,
+    ));
+  }
+
+  // 1. 双时态：按申报日期取规费配置表（各层规则表自身按区间过滤；超期回退最新财年并提示）
   const feeSchedule = pickFeeSchedule(snapshot, entryDate, loc);
-  if (feeSchedule.unverified) {
+  if (!inEffect(feeSchedule.validFrom, feeSchedule.validTo, entryDate)) {
+    warnings.push(t(
+      `申报日期 ${entryDate} 晚于已收录的最新规费表有效期（FY${feeSchedule.fiscalYear}，至 ${feeSchedule.validTo}），暂沿用 FY${feeSchedule.fiscalYear} MPF/HMF 上下限估算。`,
+      `Entry date ${entryDate} is after the latest bundled fee schedule (FY${feeSchedule.fiscalYear}, valid through ${feeSchedule.validTo}); falling back to FY${feeSchedule.fiscalYear} MPF/HMF limits.`,
+    ));
+  } else if (feeSchedule.unverified) {
     warnings.push(t(
       `申报日期命中的规费表（FY${feeSchedule.fiscalYear}）数字尚未经 Federal Register 原文核实，以 CBP 最新公告为准。`,
       `The fee schedule for this date (FY${feeSchedule.fiscalYear}) is pending verification against the Federal Register; CBP bulletins prevail.`,
@@ -453,44 +479,51 @@ function calculateLandedCostUs(
 
   // 3. 对华 301 清单（origin == CN；各层均以 V 为税基相加，不复利）
   const isChina = originCountry === 'CN';
-  let china301Exempt = false;
   if (isChina) {
-    const chinaRecords = pickChina301(snapshot, hts8, entryDate);
-    china301Exempt = isChina301Excluded(snapshot, hts8, entryDate);
-    if (china301Exempt) {
-      layers.push(exemptLayer(
-        'china301',
-        t('对华 301（豁免）', 'China Section 301 (excluded)'),
-        'China Section 301 (excluded)',
-        snapshot.asOf,
-        entryDate,
-        asOf,
-        loc,
-        t(
-          '产品在对华 301 排除清单内，豁免期内该层为 0',
-          'The product is on the China 301 exclusion list — zero while the exclusion is valid',
-        ),
-      ));
+    const table = input.china301Table;
+    if (table) {
+      applyChina301Table(table, input.hts, V, entryDate, input.exportDate, asOf, loc, layers, warnings);
     } else {
-      for (const record of chinaRecords) {
-        layers.push({
-          kind: 'china301',
-          id: record.id,
-          name: t(`对华 301 清单（List ${record.list}）`, `China Section 301 (List ${record.list})`),
-          nameEn: `China Section 301 (List ${record.list})`,
-          rateLabel: `${record.rate}%`,
-          amount: (V * record.rate) / 100,
-          amountKnown: true,
-          effectiveFrom: record.effectiveFrom,
-          effectiveTo: record.effectiveTo,
-          status: layerStatus(record.effectiveFrom, record.effectiveTo, entryDate, asOf),
-          legalBasis: record.legalBasis,
-          source: record.source,
-          chapter99: '9903.88',
-          note: record.sample
-            ? t('示意税率——待逐码核定', 'Sample rate — pending per-code verification')
-            : undefined,
-        });
+      // 种子高频子集路径（未注入全量表）：仅现行税率档，无 10 位例外行与逐码排除
+      const chinaRecords = pickChina301(snapshot, hts8, entryDate);
+      if (isChina301Excluded(snapshot, hts8, entryDate)) {
+        layers.push(exemptLayer(
+          'china301',
+          t('对华 301（豁免）', 'China Section 301 (excluded)'),
+          'China Section 301 (excluded)',
+          snapshot.asOf,
+          entryDate,
+          asOf,
+          loc,
+          t(
+            '产品在对华 301 排除清单内，豁免期内该层为 0',
+            'The product is on the China 301 exclusion list — zero while the exclusion is valid',
+          ),
+        ));
+      } else {
+        for (const record of chinaRecords) {
+          const name = record.list === 'review' ? record.name : `对华 301 清单（List ${record.list}）`;
+          const nameEn =
+            record.list === 'review' ? record.nameEn : `China Section 301 (List ${record.list})`;
+          layers.push({
+            kind: 'china301',
+            id: record.id,
+            name: t(name, nameEn),
+            nameEn,
+            rateLabel: `${record.rate}%`,
+            amount: (V * record.rate) / 100,
+            amountKnown: true,
+            effectiveFrom: record.effectiveFrom,
+            effectiveTo: record.effectiveTo,
+            status: layerStatus(record.effectiveFrom, record.effectiveTo, entryDate, asOf),
+            legalBasis: record.legalBasis,
+            source: record.source,
+            chapter99: record.list === 'review' ? undefined : '9903.88',
+            note: record.sample
+              ? t('示意税率——待逐码核定', 'Sample rate — pending per-code verification')
+              : undefined,
+          });
+        }
       }
     }
   }
@@ -783,6 +816,282 @@ function calculateLandedCostUs(
   };
 }
 
+/** 税段是否属于某清单归属（note 20(vvv)(iii) 的排除同时豁免 List 3 与 List 3 部分税目） */
+function segmentOnList(segment: China301ResolvedSegment, list: China301ListTag): boolean {
+  return segment.list !== undefined && china301ExemptTags(list).includes(segment.list);
+}
+
+/** 口径的展示标签：清单（税率）/ 不在清单内 / 已暂停的 List 4B / 复审类目（税率） */
+function china301SpecLabel(
+  tag: China301ListTag | null,
+  rate: number | null,
+  locale: UiLocale | undefined,
+): string {
+  const en = locale === 'en';
+  if (tag === null) return en ? 'not covered (0%)' : '不在清单内（0%）';
+  if (rate === null) return en ? `List ${tag} (suspended, 0%)` : `List ${tag}（已暂停，0%）`;
+  if (en) return tag === '3P' ? `List 3, partial (${rate}%)` : `List ${tag} (${rate}%)`;
+  return `List ${tag}${tag === '3P' ? ' 部分税目' : ''}（${rate}%）`;
+}
+
+/**
+ * 对华 301 全量表路径（CalcInput.china301Table 注入时启用；与种子子集路径互斥）。
+ * 税率一律取自表内税段：清单归属按 8 位税目，10 位输入命中例外行时按统计号；
+ * 复审加成替代清单层；整行排除（现行 + 历史）替换对应清单层，描述限定排除只提示不归零；
+ * 在途过渡段（transitions）在入境窗口内按出口日期三分支判定税率。
+ */
+function applyChina301Table(
+  table: China301FullTable,
+  hts: string,
+  value: number,
+  entryDate: ISODate,
+  exportDate: ISODate | undefined,
+  asOf: ISODate,
+  locale: UiLocale | undefined,
+  layers: DutyLayer[],
+  warnings: string[],
+): void {
+  const t = L(locale);
+  const view = getChina301CodeView(table, hts, entryDate);
+  const digits = hts.replace(/\D/g, '');
+  const code8 = digits.slice(0, 8);
+  const lineKey = view.exactLine ? `${code8}-${digits.slice(8, 10)}` : code8;
+  const active = activeChina301Segments(view.timeline, entryDate);
+  const dotted = (code: string): string =>
+    `${code.slice(0, 4)}.${code.slice(4, 6)}.${code.slice(6, 8)}`;
+
+  // 整行排除（描述即统计号本身）：豁免期内对应清单层为 0；复审层不在排除范围内。
+  // 现行排除优先于历史波次（窗口不重叠：历史波次至 2024-05-31，现行自 2024-01-01/06-15 起）。
+  const whole = view.lineExclusions.find(
+    (item) => item.whole && active.some((s) => segmentOnList(s, item.list)),
+  );
+  const histWhole = whole
+    ? undefined
+    : view.histLineExclusions.find(
+      (item) => item.whole && active.some((s) => segmentOnList(s, item.list)),
+    );
+  const exempt = whole ?? histWhole;
+  const rated = exempt
+    ? active.filter((s) => !segmentOnList(s, exempt.list))
+    : active;
+  if (exempt) {
+    const hist = exempt.historical === true;
+    layers.push({
+      kind: 'china301',
+      id: hist ? `china301:301full:${lineKey}:hist:${exempt.ref}` : `china301:301full:${lineKey}:excluded`,
+      name: t('对华 301（排除项豁免）', 'China Section 301 (excluded)'),
+      nameEn: 'China Section 301 (excluded)',
+      rateLabel: t('豁免', 'Exempt'),
+      amount: 0,
+      amountKnown: true,
+      effectiveFrom: exempt.from,
+      effectiveTo: exempt.to,
+      status: layerStatus(exempt.from, exempt.to, entryDate, asOf),
+      legalBasis: `HTSUS U.S. ${exempt.ref} (heading ${exempt.ch99})`,
+      source: hist ? table.exclusions.history?.extensionSource ?? table.exclusions.source : table.exclusions.source,
+      chapter99: exempt.ch99,
+      note: hist
+        ? t(
+          `历史排除波次：统计号 ${dotted(digits)} 列于 ${exempt.ref}（已过期，有效至 ${exempt.to}）。窗口下界按所豁免清单 duty 生效日近似——逐项授予生效日未建模，实际授予前入境的货物并不豁免`,
+          `Historical exclusion wave: statistical number ${dotted(digits)} was covered by ${exempt.ref} (expired, valid through ${exempt.to}). The window start approximates the exempted list's duty start — per-item grant days are not modelled, so entries before the actual grant were not exempt`,
+        )
+        : t(
+          `整行排除：统计号 ${dotted(digits)} 适用 ${exempt.ref}（有效至 ${exempt.to}），清单税为 0`,
+          `Whole-line exclusion: statistical number ${dotted(digits)} is covered by ${exempt.ref} (valid through ${exempt.to}) — list duty is zero`,
+        ),
+    });
+  }
+
+  // 描述限定的排除：只提示，不归零（货物是否符合描述由进口商判定）
+  const described = view.lineExclusions.filter((item) => !item.whole);
+  const describedUnrated = rated
+    .filter((s) => described.some((item) => segmentOnList(s, item.list)))
+    .reduce((sum, s) => sum + (value * s.rate) / 100, 0);
+  if (described.length > 0 && describedUnrated > 0) {
+    const refs = [...new Set(described.map((item) => item.ref))].join(' / ');
+    warnings.push(t(
+      `统计号 ${dotted(digits)} 列有 ${described.length} 项现行排除（${refs}，有效至 ${table.exclusions.validTo}），需按产品描述判断是否适用；适用时对华 301 清单税为 0，本估算未扣减（约 $${roundMoney(describedUnrated).toFixed(2)}）。`,
+      `Statistical number ${dotted(digits)} carries ${described.length} current exclusion(s) (${refs}, valid through ${table.exclusions.validTo}); eligibility depends on the product description. If eligible the China 301 list duty is zero — not deducted here (about $${roundMoney(describedUnrated).toFixed(2)}).`,
+    ));
+  }
+
+  // 历史波次的描述限定排除：历史申报日回算时提示该统计号当时列有排除
+  const histDescribed = view.histLineExclusions.filter((item) => !item.whole);
+  const histDescribedUnrated = rated
+    .filter((s) => histDescribed.some((item) => segmentOnList(s, item.list)))
+    .reduce((sum, s) => sum + (value * s.rate) / 100, 0);
+  if (histDescribed.length > 0 && histDescribedUnrated > 0) {
+    const refs = [...new Set(histDescribed.map((item) => item.ref))].join(' / ');
+    const histTo = [...new Set(histDescribed.map((item) => item.to))].sort().pop();
+    warnings.push(t(
+      `统计号 ${dotted(digits)} 在历史申报日列有排除波次（${refs}，有效至 ${histTo}）：若货物符合波次描述，当时清单税应为 0，本估算未扣减（约 $${roundMoney(histDescribedUnrated).toFixed(2)}）；波次逐项授予生效日未建模。`,
+      `Statistical number ${dotted(digits)} carried exclusion wave(s) on this historical entry date (${refs}, valid through ${histTo}): the list duty was zero at the time if the goods matched the wave description — not deducted here (about $${roundMoney(histDescribedUnrated).toFixed(2)}); per-item grant days are not modelled.`,
+    ));
+  }
+
+  // 8 位输入落在按统计号拆分的子目：按默认口径计算并提示各例外行
+  const split = view.splitLines;
+  if (split) {
+    const parts = split.map((line) => {
+      const label = china301SpecLabel(line.tag, line.suspended ? null : line.rate, locale);
+      return locale === 'en' ? `suffix ${line.suffix} → ${label}` : `后缀 ${line.suffix} → ${label}`;
+    });
+    const own = active
+      .filter((s) => s.list !== undefined)
+      .map((s) => china301SpecLabel(s.list ?? null, s.rate, locale));
+    const fallback = own.length > 0
+      ? own.join(locale === 'en' ? ' + ' : ' + ')
+      : china301SpecLabel(null, null, locale);
+    warnings.push(t(
+      `${dotted(code8)} 的 10 位统计号分属不同口径：${parts.join('；')}；其余统计号按 ${fallback}。本估算采用 8 位默认口径，请填写 10 位统计号精确计算。`,
+      `The 10-digit lines of ${dotted(code8)} are treated differently: ${parts.join('; ')}; all other lines follow ${fallback}. This estimate uses the 8-digit default — enter the 10-digit statistical number for an exact result.`,
+    ));
+  }
+
+  // 8 位输入：该子目下有统计号列在现行排除内，但不能按 8 位码判定
+  const underCodes = new Set(
+    view.subheadingExclusions
+      .filter((item) => rated.some((s) => segmentOnList(s, item.list)))
+      .flatMap((item) => item.srns),
+  ).size;
+  if (underCodes > 0) {
+    warnings.push(t(
+      `${dotted(code8)} 项下有 ${underCodes} 个 10 位统计号列有现行排除（有效至 ${table.exclusions.validTo}）；填写 10 位统计号可按统计号判断是否豁免。`,
+      `${underCodes} statistical number(s) under ${dotted(code8)} carry current exclusions (valid through ${table.exclusions.validTo}); enter the 10-digit statistical number to check whether your line is excluded.`,
+    ));
+  }
+
+  // 8 位输入：历史申报日下该子目有统计号列在已过期历史排除波次内
+  const histUnder = view.histSubheadingExclusions.filter((item) =>
+    rated.some((s) => segmentOnList(s, item.list)),
+  );
+  if (histUnder.length > 0) {
+    const histUnderCodes = new Set(histUnder.flatMap((item) => item.srns)).size;
+    const histTo = [...new Set(histUnder.map((item) => item.to))].sort().pop();
+    warnings.push(t(
+      `${dotted(code8)} 项下有 ${histUnderCodes} 个 10 位统计号列有历史排除波次（均已过期${histTo ? `，最晚至 ${histTo}` : ''}）；填写 10 位统计号可按统计号回算历史申报日的豁免。`,
+      `${histUnderCodes} statistical number(s) under ${dotted(code8)} carried historical exclusion waves (all expired${histTo ? `, latest through ${histTo}` : ''}); enter the 10-digit statistical number to back-calculate historical exemptions.`,
+    ));
+  }
+
+  for (const s of rated) {
+    const notes: string[] = [];
+    if (s.articleNote) notes.push(locale === 'en' ? s.articleNote.noteEn : s.articleNote.note);
+    else if (view.article && s.review !== undefined && s.review === view.article.review) {
+      notes.push(locale === 'en' ? view.article.noteEn : view.article.note);
+    }
+    if (s.scopeNote) notes.push(locale === 'en' ? s.scopeNote.en ?? '' : s.scopeNote.zh ?? '');
+    if (s.scheduled) {
+      notes.push(t(
+        `已公告：${s.scheduled.on} 起税率上调，幅度待 USTR 公布`,
+        `Announced: rate increase on ${s.scheduled.on}, amount to be announced by USTR`,
+      ));
+      if (entryDate >= s.scheduled.on) {
+        warnings.push(t(
+          `对华 301：该类目税率自 ${s.scheduled.on} 起上调，上调幅度尚未公布、未计入本结果。`,
+          `China Section 301: the rate for this category rises on ${s.scheduled.on}; the increase has not been announced and is not included in this result.`,
+        ));
+      }
+    }
+    if (s.from > asOf) {
+      notes.push(t(
+        `预告：自 ${s.from} 起生效，生效前仍可能调整，以入境时的最新公告为准`,
+        `Upcoming: effective ${s.from}; may still change before then — the latest notice at entry prevails`,
+      ));
+    }
+    if (described.length > 0 && s.list !== undefined && described.some((item) => segmentOnList(s, item.list))) {
+      const first = described.find((item) => segmentOnList(s, item.list));
+      if (first) {
+        const text = first.desc.length > 160 ? `${first.desc.slice(0, 160)}…` : first.desc;
+        notes.push(t(
+          `该统计号列有排除项 ${first.ref}（至 ${first.to}）：${text} —— 货物符合该描述时本层为 0`,
+          `This statistical number carries exclusion ${first.ref} (through ${first.to}): ${text} — this layer is zero if the goods match that description`,
+        ));
+      }
+    }
+    if (histDescribed.length > 0 && s.list !== undefined && histDescribed.some((item) => segmentOnList(s, item.list))) {
+      const first = histDescribed.find((item) => segmentOnList(s, item.list));
+      if (first) {
+        const text = first.desc.length > 160 ? `${first.desc.slice(0, 160)}…` : first.desc;
+        notes.push(t(
+          `该统计号在历史申报日列有排除波次 ${first.ref}（已过期，有效至 ${first.to}）：${text} —— 货物符合该描述时当时清单税应为 0（波次授予起点未建模）`,
+          `This statistical number carried historical exclusion ${first.ref} (expired, valid through ${first.to}): ${text} — the list duty was zero at the time if the goods matched that description (wave grant starts are not modelled)`,
+        ));
+      }
+    }
+
+    // 在途过渡（如表内 9903.88.09）：入境窗口内按出口日期三分支判定税率
+    const tr = china301TransitionFor(table, s.list, entryDate);
+    let rate = s.rate;
+    let chapter99 = s.chapter99;
+    let legalBasis = s.legalBasis;
+    let source = s.source;
+    let idHeading = s.chapter99;
+    if (tr) {
+      if (exportDate !== undefined && exportDate < tr.exportBefore) {
+        rate = tr.rate;
+        chapter99 = tr.chapter99;
+        legalBasis = tr.legalBasis;
+        source = tr.source;
+        idHeading = tr.chapter99;
+        notes.push(locale === 'en' ? tr.noteEn : tr.note);
+      } else if (exportDate !== undefined) {
+        notes.push(t(
+          `出口日期 ${exportDate} 不早于 ${tr.exportBefore}，不适用在途过渡，按上调后的 ${s.rate}% 计征`,
+          `Export date ${exportDate} is not before ${tr.exportBefore} — the in-transit relief does not apply and the increased ${s.rate}% rate applies`,
+        ));
+      } else {
+        warnings.push(t(
+          `对华 301 List 3 在途过渡：${tr.exportBefore} 前出口、${tr.entryFrom} 至 ${tr.entryTo} 之间入境的货物按上调前的 ${tr.rate}% 计征（U.S. note 20(l)）；未提供出口日期，本结果按上调后的 ${s.rate}% 估算。`,
+          `China Section 301 List 3 in-transit transition: goods exported before ${tr.exportBefore} and entered ${tr.entryFrom} through ${tr.entryTo} remain at the pre-increase ${tr.rate}% (U.S. note 20(l)). No export date was provided — this estimate applies the increased ${s.rate}% rate.`,
+        ));
+      }
+    }
+
+    layers.push({
+      kind: 'china301',
+      id: `china301:301full:${lineKey}:${idHeading}`,
+      name: s.name,
+      nameEn: s.nameEn,
+      rateLabel: `${rate}%`,
+      amount: (value * rate) / 100,
+      amountKnown: true,
+      effectiveFrom: s.from,
+      effectiveTo: s.to,
+      status: layerStatus(s.from, s.to, entryDate, asOf),
+      legalBasis,
+      source,
+      chapter99,
+      note: notes.join(locale === 'en' ? '; ' : '；') || undefined,
+    });
+  }
+
+  // 仅落在已暂停的 List 4B：从未生效，给出 0% 说明层（ laptop 等大量常见税目在此清单）
+  if (view.suspended) {
+    const def = table.lists['4B'];
+    if (def.suspended) {
+      layers.push({
+        kind: 'china301',
+        id: `china301:301full:${lineKey}:9903.88.16`,
+        name: def.name,
+        nameEn: def.nameEn,
+        rateLabel: '0%',
+        amount: 0,
+        amountKnown: true,
+        effectiveFrom: def.suspended.since,
+        status: layerStatus(def.suspended.since, undefined, entryDate, asOf),
+        legalBasis: def.suspended.legalBasis,
+        source: def.suspended.source,
+        chapter99: def.chapter99 ?? '9903.88.16',
+        note: t(
+          `List 4B 自 ${def.suspended.since} 起无限期暂停，原定税率从未生效`,
+          `List 4B has been suspended indefinitely since ${def.suspended.since}; the scheduled rate never took effect`,
+        ),
+      });
+    }
+  }
+}
+
 function exemptLayer(
   kind: DutyLayer['kind'],
   name: string,
@@ -839,11 +1148,9 @@ function validateInput(snapshot: RulesetSnapshot, input: CalcInput, _dest?: Dest
   if (!DATE_RE.test(input.entryDate)) {
     throw new CalcError('INVALID_DATE', t('申报日期格式应为 YYYY-MM-DD', 'Entry date must be YYYY-MM-DD'));
   }
-  if (input.entryDate > addDays(snapshot.asOf, 90)) {
-    throw new CalcError('INVALID_DATE', t(
-      `申报日期不能晚于 ${addDays(snapshot.asOf, 90)}（今天 + 90 天）`,
-      `Entry date cannot be later than ${addDays(snapshot.asOf, 90)} (today + 90 days)`,
-    ));
+  const parsedDate = new Date(`${input.entryDate}T00:00:00Z`);
+  if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== input.entryDate) {
+    throw new CalcError('INVALID_DATE', t('申报日期不存在或格式非法', 'Entry date is not a valid calendar date'));
   }
   if (input.targetMargin !== undefined) {
     if (!Number.isFinite(input.targetMargin) || input.targetMargin <= 0 || input.targetMargin > 0.9) {

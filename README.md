@@ -11,6 +11,23 @@ npm install us-tariff-lookup        # library
 npx us-tariff meta                  # or use the CLI without installing
 ```
 
+## MCP Server (Claude, Cursor, Codex, OpenClaw)
+
+Run as a zero-dependency stdio MCP Server so AI agents get deterministic stacked tariff math (no LLM hallucination) plus pre-filled 19 CFR 141.86 Commercial Invoice PDF links:
+
+```json
+{
+  "mcpServers": {
+    "us-tariff": {
+      "command": "npx",
+      "args": ["-y", "us-tariff-lookup", "mcp"]
+    }
+  }
+}
+```
+
+Tools exposed: `calculate_us_import_tariff`, `search_hts_codes` (13,000+ USITC 8-digit codes), `assess_tariff_refund_deadlines`, and `list_recent_tariff_changes`.
+
 ## CLI
 
 ```bash
@@ -18,7 +35,7 @@ npx us-tariff meta                  # or use the CLI without installing
 npx us-tariff meta
 
 # Find an HTS code (code prefix, English description, or Chinese keyword)
-npx us-tariff search "t-shirt"
+npx us-tariff search "cotton t-shirt"
 npx us-tariff search 保温杯
 
 # Stacked duty + fees + landed cost
@@ -65,8 +82,8 @@ result.layers;            // every duty line with amount, legalBasis, source URL
 
 | Layer | Contents |
 |---|---|
-| `mfn` | 484 curated high-frequency HTS 8-digit codes with official USITC `general` rates (EN + 中文 descriptions) |
-| `china301` | 25 China Section 301 lines (Lists 2/3/4A + 2026 four-year-review additions) with legal basis |
+| `mfn` | 13,000+ complete USITC HTS 8-digit codes (chapters 01–97, including 484 bilingual rich codes) with official USITC `general` rates (EN + 中文 descriptions) |
+| `china301` | 10,942 China Section 301 codes (Lists 1/2/3/4A + four-year review + 178 exclusions + 48 historical waves) (Lists 2/3/4A + 2026 four-year-review additions) with legal basis |
 | `global301` | the 2026 global Section 301 program (from 2026-07-24): 60 country tiers + 39 HTS-prefix exclusions |
 | `section232` | 8 measures: steel/aluminium/copper 50%, autos & furniture 25%, pharma 20%, semiconductors 25%, timber 10% |
 | `fees` | FY2027 MPF/HMF + informal-entry tiers (from 2026-10-01) |
@@ -84,6 +101,5 @@ Except the FY2027 fee table, most rate lines in v0.3.x carry `sample`/`unverifie
 - [invoicetariff/invoicetariff](https://github.com/invoicetariff/invoicetariff) — the full open ruleset + CSV extracts (MIT / CC BY 4.0)
 - [us-tariff-rates-2026](https://github.com/invoicetariff/us-tariff-rates-2026) — single-file dataset of the stacked layers
 - [Tariff change radar](https://invoicetariff.com/radar) — live changelog
-- [Embeddable widgets](https://invoicetariff.com/en/embeds) — free invoice generator & tariff calculator embeds for any website, with a "Powered by" link back
 
 MIT licensed. Output is estimates for planning only — not legal advice; your customs broker signs the entry, not this package.

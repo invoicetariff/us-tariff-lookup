@@ -1,7 +1,7 @@
 {
   "name": "us-tariff-lookup",
-  "version": "0.1.0",
-  "description": "Deterministic US import-tariff engine: HTS code search (EN/中文), stacked duties (MFN + Section 301 China/global + 232/338 + IEEPA), MPF/HMF fees, landed cost, refund windows. Zero dependencies, data bundled and versioned (ruleset v0.3.4, as of 2026-10-07).",
+  "version": "0.2.0",
+  "description": "Deterministic US import-tariff engine & MCP Server: full 13,000+ USITC HTS 8-digit code search (EN/中文), stacked duties (MFN + full 10,942-code China Section 301 & 178 exclusions + Global 301 + 232/338 + IEEPA), MPF/HMF fees, landed cost, refund deadlines, and compliant commercial invoice deep links. Zero dependencies.",
   "type": "module",
   "main": "./dist/index.mjs",
   "exports": {
@@ -33,7 +33,12 @@
     "trade",
     "cross-border",
     "ecommerce",
-    "import"
+    "import",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agent",
+    "commercial-invoice"
   ],
   "author": "InvoiceTariff <hello@invoicetariff.com> (https://invoicetariff.com)",
   "license": "MIT",

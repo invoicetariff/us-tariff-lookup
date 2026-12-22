@@ -10,6 +10,31 @@ export {
   pickFeeSchedule,
   roundMoney,
 } from './engine';
+export {
+  activeChina301Segments,
+  china301ExemptTags,
+  china301SpecTag,
+  china301Timeline,
+  china301TransitionFor,
+  dayBefore,
+  getChina301CodeView,
+} from './china301';
+export type {
+  China301ArticleDef,
+  China301CodeSpec,
+  China301CodeView,
+  China301ExclusionItem,
+  China301ExclusionsHistory,
+  China301ExclusionWave,
+  China301FullTable,
+  China301ListDef,
+  China301ListTag,
+  China301ResolvedSegment,
+  China301ReviewDef,
+  China301Segment,
+  China301SplitLine,
+  China301Transition,
+} from './china301';
 export { searchHts, tryNormalizeHts } from './search';
 export type { HtsSearchHit } from './search';
 export {
@@ -25,6 +50,8 @@ export {
 export {
   changelogEntries,
   changelogVersion,
+  daysToEffective,
+  effectiveDateOf,
   findChangelogEntry,
 } from './changelog';
 export type { ChangelogEntry, ChangelogLayer, ChangelogStatus } from './changelog';

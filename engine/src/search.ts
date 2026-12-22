@@ -1,5 +1,5 @@
 /**
- * HTS 搜索：编码前缀匹配 + 英文描述 LIKE + 中文关键词库。
+ * HTS 搜索：编码前缀匹配 + 英文描述 LIKE + 中文关键词库；多词按空白分词 AND（对齐 Go 版）。
  * 纯映射非 AI；Phase 1 内置约 500 条高频品类中英对照（当前为种子示意库）。
  */
 import { MfnEntry, RulesetSnapshot } from './types';
@@ -15,8 +15,10 @@ export function searchHts(snapshot: RulesetSnapshot, query: string, limit = 20):
   const q = query.trim();
   if (q === '') return [];
 
+  // 多词查询按空白分词后 AND 语义（与 Go 版同口径）：每个词都命中才保留该行；
+  // 单词时退化为整段 includes，行为与原实现完全一致
+  const wordsLower = q.split(/\s+/).filter((w) => w !== '').map((w) => w.toLowerCase());
   const digits = q.replace(/\D/g, '');
-  const qLower = q.toLowerCase();
 
   const hits: HtsSearchHit[] = [];
   for (const entry of snapshot.mfn) {
@@ -24,11 +26,20 @@ export function searchHts(snapshot: RulesetSnapshot, query: string, limit = 20):
       hits.push({ entry, matchedBy: 'code' });
       continue;
     }
-    if (entry.description.toLowerCase().includes(qLower)) {
+    const descLower = entry.description.toLowerCase();
+    if (wordsLower.every((w) => descLower.includes(w))) {
       hits.push({ entry, matchedBy: 'en' });
       continue;
     }
-    if (entry.keywordsZh?.some((k) => k.toLowerCase().includes(qLower) || qLower.includes(k.toLowerCase()))) {
+    if (
+      entry.keywordsZh?.length &&
+      wordsLower.every((w) =>
+        entry.keywordsZh!.some((k) => {
+          const kLower = k.toLowerCase();
+          return kLower.includes(w) || w.includes(kLower);
+        }),
+      )
+    ) {
       hits.push({ entry, matchedBy: 'zh' });
     }
   }

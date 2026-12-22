@@ -1,3 +1,5 @@
+import type { China301FullTable } from './china301';
+
 /**
  * 引擎类型定义。
  *
@@ -50,11 +52,21 @@ export interface China301Record extends LayerMeta {
   sample?: boolean;
 }
 
-/** 对华产品排除（178 项排除延长至 2026-11-10，07 §1.2.1） */
+/** 对华产品排除（按 8 位码命中、窗口期内该层为 0；仅收整码被排除的行） */
 export interface China301Exclusion {
   id: string;
   /** 8 位 HTS 前缀匹配 */
   hts8: string;
+  validTo: ISODate;
+  source: SourceRef;
+}
+
+/**
+ * 对华产品排除计划整体（非逐码规则）：现行 178 项排除均为 10 位码级（HTSUS note 20，heading 9903.88.69/.70），
+ * 引擎按 8 位码匹配无法逐项建模，故只记录计划窗口供展示；逐码豁免仍走 China301Exclusion。
+ */
+export interface China301ExclusionsProgram {
+  count: number;
   validTo: ISODate;
   source: SourceRef;
 }
@@ -219,6 +231,8 @@ export interface RulesetSnapshot {
     baseline: string;
     quality: string;
     nextHardDates: string[];
+    /** 对华产品排除计划窗口（v0.3.5 起排除期截止日由这里提供，不再借逐码排除行承载） */
+    china301ExclusionsProgram?: China301ExclusionsProgram;
   };
   mfn: MfnEntry[];
   china301: China301Record[];
@@ -253,6 +267,9 @@ export interface CalcInput {
   destCountry?: string;
   /** 申报日期（双时态引擎入口，≤ 快照 asOf + 90 天） */
   entryDate: ISODate;
+  /** 出口日期（可选，仅用于对华 301 List 3 在途过渡判定：2019-05-10 前出口且 2019-05-10–06-14 入境的
+   *  货物按上调前 10% 计征；不提供时窗口内维持现行税率并输出提示，见表 transitions 字段） */
+  exportDate?: ISODate;
   mode: TransportMode;
   /** 净重 kg：基税率含从量项时必填 */
   weightKg?: number;
@@ -269,6 +286,10 @@ export interface CalcInput {
   mfnEntry?: MfnEntry;
   /** 结果展示文案语言（默认 zh；name/nameEn 结构化字段不受影响，UI 自行选择） */
   locale?: UiLocale;
+  /** 对华 301 全量清单表（engine/data/china301-full.json，四张清单 + 四年复审逐码，约 250 KB，
+   *  不随种子下发）：由调用方加载后注入。注入后对华 301 层一律以全量表为准（含 10 位统计号
+   *  例外行与现行排除项）；未注入时退回种子内的高频子集（snapshot.china301） */
+  china301Table?: China301FullTable;
 }
 
 /** 单个税费层的结果行 */
