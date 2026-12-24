@@ -1,6 +1,6 @@
 {
   "name": "us-tariff-lookup",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Deterministic US import-tariff engine & MCP Server: full 13,000+ USITC HTS 8-digit code search (EN/中文), stacked duties (MFN + full 10,942-code China Section 301 & 178 exclusions + Global 301 + 232/338 + IEEPA), MPF/HMF fees, landed cost, refund deadlines, and compliant commercial invoice deep links. Zero dependencies.",
   "type": "module",
   "main": "./dist/index.mjs",
@@ -52,5 +52,6 @@
   },
   "engines": {
     "node": ">=18"
-  }
+  },
+  "mcpName": "io.github.invoicetariff/us-tariff-lookup"
 }

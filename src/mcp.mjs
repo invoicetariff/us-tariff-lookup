@@ -12,7 +12,7 @@ import {
 
 const SERVER_INFO = {
   name: "us-tariff-lookup",
-  version: "0.2.0",
+  version: "0.2.1",
 };
 
 const TOOLS = [

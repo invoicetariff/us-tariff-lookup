@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.invoicetariff/us-tariff-lookup",
+  "description": "Deterministic US import-tariff engine: stacked MFN + 301 + 232 duties, HTS search, landed cost.",
+  "version": "0.2.1",
+  "websiteUrl": "https://invoicetariff.com",
+  "repository": {
+    "url": "https://github.com/invoicetariff/us-tariff-lookup",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "us-tariff-lookup",
+      "version": "0.2.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

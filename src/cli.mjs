@@ -41,7 +41,7 @@ function runCli() {
       "Estimates for planning only — not legal advice; your licensed customs broker signs the CBP entry.",
   });
 
-  const USAGE = `us-tariff v0.2.0 — US import tariff engine & MCP Server (ruleset v${fullRuleset.version}, as of ${fullRuleset.asOf})
+  const USAGE = `us-tariff v0.2.1 — US import tariff engine & MCP Server (ruleset v${fullRuleset.version}, as of ${fullRuleset.asOf})
 
 Usage:
   us-tariff mcp
@@ -87,7 +87,7 @@ Usage:
             {
               ...ENVELOPE(),
               name: "us-tariff-lookup",
-              version: "0.2.0",
+              version: "0.2.1",
               coverage: {
                 mfnTotalCodes: fullRuleset.mfn.length,
                 mfnBilingualRichCodes: rulesetSeed.mfn.length,
